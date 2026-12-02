@@ -1,4 +1,4 @@
-const CACHE='munting-galing-v3';
+const CACHE='munting-galing-v4';
 const FILES=['./','./index.html','./style.css','./questions.js','./app.js','./lessons.js','./manifest.webmanifest','./icon.svg','./icon-192.png','./icon-512.png'];
 self.addEventListener('install',event=>{event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(FILES)).then(()=>self.skipWaiting()));});
 self.addEventListener('activate',event=>{event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('munting-galing-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()));});
